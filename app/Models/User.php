@@ -35,14 +35,10 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasAnyRole([
-            'Superadministrador',
-            'Administrador del sistema',
-            'Administrador de campus',
-            'Aprobador de reservas',
-            'Responsable de área',
-            'Usuario solicitante',
-            'Usuario de consulta',
+        return $this->hasAnyPermission([
+            'users.view', 'users.create', 'users.update', 'roles.manage',
+            'reservations.view', 'reservations.view_all', 'reservations.view_own',
+            'laboratories.view', 'inventory.view', 'reports.view', 'settings.manage',
         ]);
     }
 }

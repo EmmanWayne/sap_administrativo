@@ -69,19 +69,23 @@ class ReservationsTable
                 TextColumn::make('approved_at')
                     ->label('Aprobada el')
                     ->dateTime('d/m/Y h:i A')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('rejected_at')
                     ->label('Rechazada el')
                     ->dateTime('d/m/Y h:i A')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('cancelled_at')
                     ->label('Cancelada el')
                     ->dateTime('d/m/Y h:i A')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('pending_expires_at')
                     ->label('Vence pendiente')
                     ->dateTime('d/m/Y h:i A')
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->label('Fecha de registro')
                     ->dateTime('d/m/Y h:i A')
